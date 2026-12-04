@@ -36,13 +36,25 @@ a{color:var(--accent)}
 /* header */
 .masthead{background:#1d1a15;color:#f0ead9;margin:0 calc(50% - 50vw);padding:34px max(16px,calc(50vw - 530px)) 26px;border-bottom:4px solid var(--accent)}
 @media (prefers-color-scheme: dark){.masthead{background:#0d0e10}}
-.masthead h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(28px,5.4vw,42px);margin:0 0 6px;letter-spacing:.04em}
+.masthead h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(28px,5.4vw,42px);margin:0 0 8px;letter-spacing:.04em}
 .masthead h1 .king{color:#d8b25c}
-.masthead p.lede{margin:0 0 16px;color:#cfc7b2;max-width:46em;font-size:15.5px}
-.meta-chips{display:flex;flex-wrap:wrap;gap:8px}
-.meta-chips span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;font-size:13px;color:#efe9d8}
-.meta-chips b{color:#fff}
-.masthead a{color:#e8c87e}
+.masthead p.lede{margin:0;color:#cfc7b2;max-width:44em;font-size:15.5px;line-height:1.75}
+.masthead p.lede strong{color:#f0ead9;font-weight:700}
+/* 資料概要 — 純文字欄位排版，故意不用圓角膠囊 / 按鈕外框，避免被誤認成可點按鈕 */
+.meta-label{margin:22px 0 0;padding-top:14px;border-top:1px solid rgba(240,234,217,.22);font-size:12.5px;letter-spacing:.14em;color:#a99f87;font-weight:700}
+.meta-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 24px;margin:10px 0 0;padding:0}
+.meta-facts>div{padding-left:14px;border-left:2px solid rgba(216,178,92,.45)}
+.meta-facts dt{font-size:12.5px;color:#a99f87;margin:0 0 2px;line-height:1.4}
+.meta-facts dd{margin:0;font-size:15px;font-weight:700;color:#fff;line-height:1.45}
+.meta-source{margin:16px 0 0;font-size:13.5px;color:#bdb49e;line-height:1.6}
+.meta-source a{color:#e8c87e;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+  .meta-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meta-facts dd{white-space:normal}
+}
+@media(max-width:380px){
+  .meta-facts{grid-template-columns:1fr 1fr;gap:14px 16px}
+}
 
 /* sections */
 section{margin-top:38px}
@@ -192,15 +204,31 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
 
 <header class="masthead">
   <h1>三國志KING <span class="king">合服情報</span></h1>
-  <p class="lede">把官網 44 則合服公告全部拆成對照表：哪一天合、哪些伺服器的哪個國家被併進來、合完變成哪一服的哪一國。你所在的伺服器要合服時，先在下方輸入編號，就能立刻看清未來的同國戰友是誰、從哪邊來。</p>
-  <div class="meta-chips">
-    <span>公告期間 <b>2026-06-29 – 2026-12-01</b></span>
-    <span>合服公告 <b>44 則</b></span>
-    <span>合服後伺服器 <b>148 個</b></span>
-    <span>原始服 <b>S1 – S166</b></span>
-    <span>整理日期 <b>2026-12-03</b></span>
-    <span>來源 <a href="https://www.dynastytk.com/king/news.html" target="_blank" rel="noopener">三國志KING 官網・最新資訊</a></span>
-  </div>
+  <p class="lede">把官網 44 則合服公告全部拆成對照表：哪一天合、哪些伺服器的哪個國家被併進來、合完變成哪一服的哪一國。<strong>你所在的伺服器要合服時，先在下方輸入編號，就能立刻看清未來的同國戰友是誰、從哪邊來。</strong></p>
+  <p class="meta-label">資料概要</p>
+  <dl class="meta-facts">
+    <div>
+      <dt>公告期間</dt>
+      <dd>2026-06-29 – 2026-12-01</dd>
+    </div>
+    <div>
+      <dt>合服公告</dt>
+      <dd>44 則</dd>
+    </div>
+    <div>
+      <dt>合服後伺服器</dt>
+      <dd>148 個</dd>
+    </div>
+    <div>
+      <dt>原始服涵蓋</dt>
+      <dd>S1 – S166</dd>
+    </div>
+    <div>
+      <dt>整理日期</dt>
+      <dd>2026-12-03</dd>
+    </div>
+  </dl>
+  <p class="meta-source">資料來源：<a href="https://www.dynastytk.com/king/news.html" target="_blank" rel="noopener">三國志KING 官網・最新資訊</a>，逐篇拆解公告整理而成。</p>
 </header>
 
 <section id="lookup-sec">
