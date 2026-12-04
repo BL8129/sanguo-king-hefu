@@ -102,12 +102,13 @@ h2.sec .no{color:var(--accent);font-size:15px;font-weight:900;letter-spacing:.15
 .dest small{display:block;font-weight:500;font-size:11px;opacity:.85}
 .dest.魏{background:var(--wei)} .dest.蜀{background:var(--shu)} .dest.吳{background:var(--wu)}
 @media (prefers-color-scheme: dark){.dest{color:#10131a}.dest.魏{background:var(--wei)}.dest.蜀{background:var(--shu)}.dest.吳{background:var(--wu)}}
-.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.src{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 11px 3px 8px;font-size:14px;font-weight:500;white-space:nowrap}
+.srcs{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+/* 來源伺服器資訊 — 純文字呈現，故意不用白底圓角膠囊，避免被誤認成可點按鈕 */
+.src{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;white-space:nowrap}
 .src .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
 .dot.魏{background:var(--wei)} .dot.蜀{background:var(--shu)} .dot.吳{background:var(--wu)}
 .src .cn{font-weight:700}
-.src.me{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent);font-weight:700}
+.src.me{font-weight:700;color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .plus{color:var(--ink2);font-size:13px}
 .mini-label{font-size:12.5px;color:var(--ink2);letter-spacing:.08em;font-weight:700;margin:14px 0 6px}
 .mini-label:first-child{margin-top:0}
@@ -137,7 +138,7 @@ h2.sec .no{color:var(--accent);font-size:15px;font-weight:900;letter-spacing:.15
 .event-head .date{font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px}
 .event-head .wk{color:var(--ink2);font-size:14px}
 .event-head .tm{font-size:14px;color:var(--ink2)}
-.event-head .cnt{margin-left:auto;font-size:13.5px;background:var(--chip);border-radius:999px;padding:3px 11px;color:var(--ink2);white-space:nowrap}
+.event-head .cnt{margin-left:auto;font-size:13.5px;color:var(--ink2);white-space:nowrap}
 .event-head .chev{color:var(--accent);font-weight:900}
 .event-body{padding:2px 18px 18px;display:none}
 .event.open .event-body{display:block}
@@ -146,7 +147,7 @@ h2.sec .no{color:var(--accent);font-size:15px;font-weight:900;letter-spacing:.15
 .group:first-child{border-top:0}
 .group-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .result-badge{font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;background:var(--ink);color:var(--bg);border-radius:7px;padding:3px 12px}
-.gen-badge{font-size:12.5px;font-weight:700;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 10px}
+.gen-badge{font-size:13px;font-weight:700;color:var(--gold)}
 .group-head a{font-size:13.5px;margin-left:auto}
 .foot-note{font-size:13px;color:var(--ink2);margin-top:8px}
 
@@ -193,8 +194,8 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
 .ft-child:last-child:after{bottom:50%}
 .ft-child:only-child:after{display:none}
 .ft-child:only-child:before{left:-38px;width:38px}
-.origin-summary{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.origin-summary span{background:var(--surface2);border-radius:999px;padding:5px 12px;font-size:13.5px}
+.origin-summary{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0;font-size:13.5px;color:var(--ink2)}
+.origin-summary span{padding-left:12px;border-left:2px solid var(--line)}
 .leaf-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .level-line{font-size:13px;color:var(--ink2);margin:10px 0 2px;font-weight:700;letter-spacing:.04em}
 </style>
