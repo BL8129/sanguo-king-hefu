@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>三國志KING 合服情報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f5f4f0; --surface:#ffffff; --surface2:#efede6; --ink:#211d16; --ink2:#5c564a; --line:#ddd8cb;
+  --accent:#9c2b1e; --accent-ink:#ffffff; --gold:#8a6d2f;
+  --wei:#31517f; --shu:#3d7a44; --wu:#b23a2e;
+  --wei-bg:#e3eaf3; --shu-bg:#e2efe1; --wu-bg:#f7e4e0;
+  --chip:#efede6;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#131518; --surface:#1d2025; --surface2:#262a30; --ink:#ece9e0; --ink2:#a9a499; --line:#3a3e45;
+    --accent:#d0604f; --accent-ink:#ffffff; --gold:#c9a86a;
+    --wei:#8fb0dd; --shu:#8fc493; --wu:#e79a8d;
+    --wei-bg:#26344a; --shu-bg:#273d2a; --wu-bg:#472c27;
+    --chip:#262a30;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65;font-size:16px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--accent)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+
+/* header */
+.masthead{background:#1d1a15;color:#f0ead9;margin:0 calc(50% - 50vw);padding:34px max(16px,calc(50vw - 530px)) 26px;border-bottom:4px solid var(--accent)}
+@media (prefers-color-scheme: dark){.masthead{background:#0d0e10}}
+.masthead h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(28px,5.4vw,42px);margin:0 0 6px;letter-spacing:.04em}
+.masthead h1 .king{color:#d8b25c}
+.masthead p.lede{margin:0 0 16px;color:#cfc7b2;max-width:46em;font-size:15.5px}
+.meta-chips{display:flex;flex-wrap:wrap;gap:8px}
+.meta-chips span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;font-size:13px;color:#efe9d8}
+.meta-chips b{color:#fff}
+.masthead a{color:#e8c87e}
+
+/* sections */
+section{margin-top:38px}
+h2.sec{font-family:"Noto Serif TC",serif;font-weight:700;font-size:24px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+h2.sec .no{color:var(--accent);font-size:15px;font-weight:900;letter-spacing:.15em}
+.sec-sub{color:var(--ink2);margin:0 0 16px;font-size:14.5px;max-width:52em}
+
+/* lookup */
+.mode-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mode-tabs button{flex:1 1 220px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink2);border-radius:10px;padding:10px 14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;text-align:left;line-height:1.45;min-height:52px}
+.mode-tabs button small{display:block;font-weight:400;font-size:13px;margin-top:2px}
+.mode-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mode-tabs button[aria-pressed="true"] small{color:var(--bg);opacity:.85}
+.mode-help{font-size:14px;color:var(--ink2);margin:0 0 12px}
+.lookup{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.lookup-row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.lookup-row input[type="text"]{flex:1 1 200px;font-size:17px;padding:10px 14px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-height:48px}
+.lookup-row input[type="text"]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--ink2);font-size:15px;font-weight:700;padding:0 16px;cursor:pointer;min-height:48px;font-family:inherit}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg button[data-c="魏"][aria-pressed="true"]{background:var(--wei);color:#fff}
+.seg button[data-c="蜀"][aria-pressed="true"]{background:var(--shu);color:#fff}
+.seg button[data-c="吳"][aria-pressed="true"]{background:var(--wu);color:#fff}
+.btn-go{background:var(--accent);color:var(--accent-ink);border:0;border-radius:9px;font-size:16px;font-weight:700;padding:0 26px;cursor:pointer;min-height:48px;font-family:inherit}
+.btn-go:active{transform:translateY(1px)}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.examples span{font-size:13.5px;color:var(--ink2)}
+.chip-btn{background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;min-height:38px;font-family:inherit}
+.chip-btn:hover{border-color:var(--accent);color:var(--accent)}
+#result{margin-top:18px}
+#result:empty{display:none}
+.note-box{background:var(--surface2);border-radius:9px;padding:12px 16px;font-size:14.5px;margin-bottom:14px}
+.err-box{border:1.5px dashed var(--accent);border-radius:9px;padding:14px 16px;font-size:15px}
+.err-box code{background:var(--surface2);padding:1px 6px;border-radius:4px}
+
+/* composition + chain cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.card h3{font-family:"Noto Serif TC",serif;font-size:19px;margin:0 0 2px}
+.card .when{color:var(--ink2);font-size:14px;margin:0 0 12px}
+.rows{display:flex;flex-direction:column;gap:8px}
+.rowline{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:8px;padding:9px 12px}
+.dest{flex:0 0 auto;font-weight:900;font-size:14px;border-radius:6px;padding:3px 10px;margin-top:1px;color:#fff;min-width:74px;text-align:center}
+.dest small{display:block;font-weight:500;font-size:11px;opacity:.85}
+.dest.魏{background:var(--wei)} .dest.蜀{background:var(--shu)} .dest.吳{background:var(--wu)}
+@media (prefers-color-scheme: dark){.dest{color:#10131a}.dest.魏{background:var(--wei)}.dest.蜀{background:var(--shu)}.dest.吳{background:var(--wu)}}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.src{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 11px 3px 8px;font-size:14px;font-weight:500;white-space:nowrap}
+.src .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.dot.魏{background:var(--wei)} .dot.蜀{background:var(--shu)} .dot.吳{background:var(--wu)}
+.src .cn{font-weight:700}
+.src.me{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent);font-weight:700}
+.plus{color:var(--ink2);font-size:13px}
+.mini-label{font-size:12.5px;color:var(--ink2);letter-spacing:.08em;font-weight:700;margin:14px 0 6px}
+.mini-label:first-child{margin-top:0}
+
+/* chain */
+.chain{position:relative;margin:6px 0 2px;padding-left:22px}
+.chain:before{content:"";position:absolute;left:7px;top:12px;bottom:12px;width:2px;background:var(--line)}
+.step{position:relative;padding:10px 0}
+.step:before{content:"";position:absolute;left:-20px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.step .node{font-family:"Noto Serif TC",serif;font-weight:700;font-size:17px}
+.step .meta{font-size:14px;color:var(--ink2)}
+.step .mates{margin-top:6px;font-size:14.5px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.tag.mate{background:var(--shu-bg);color:var(--shu)}
+.tag.foe{background:var(--wu-bg);color:var(--wu)}
+.tag.now{background:var(--surface2);color:var(--ink2)}
+.chain-end{font-size:14.5px;color:var(--ink2);padding:8px 0 2px}
+
+/* filters + timeline */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.filters .chip-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters input[type="search"]{flex:1 1 170px;padding:9px 13px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:15px;min-height:42px}
+.text-btn{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;font-size:14.5px;padding:8px 6px;font-family:inherit;min-height:38px}
+.event{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.event-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:14px 18px;cursor:pointer;width:100%;background:none;border:0;text-align:left;color:var(--ink);font-family:inherit;min-height:52px}
+.event-head:hover{background:var(--surface2)}
+.event-head .date{font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px}
+.event-head .wk{color:var(--ink2);font-size:14px}
+.event-head .tm{font-size:14px;color:var(--ink2)}
+.event-head .cnt{margin-left:auto;font-size:13.5px;background:var(--chip);border-radius:999px;padding:3px 11px;color:var(--ink2);white-space:nowrap}
+.event-head .chev{color:var(--accent);font-weight:900}
+.event-body{padding:2px 18px 18px;display:none}
+.event.open .event-body{display:block}
+.event-note{font-size:13.5px;color:var(--accent);margin:0 18px 10px}
+.group{border-top:1px dashed var(--line);padding:14px 0 4px}
+.group:first-child{border-top:0}
+.group-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.result-badge{font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;background:var(--ink);color:var(--bg);border-radius:7px;padding:3px 12px}
+.gen-badge{font-size:12.5px;font-weight:700;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 10px}
+.group-head a{font-size:13.5px;margin-left:auto}
+.foot-note{font-size:13px;color:var(--ink2);margin-top:8px}
+
+/* server index */
+.gen-block{margin-bottom:18px}
+.gen-block h3{font-size:15px;margin:0 0 8px;color:var(--ink2);letter-spacing:.06em}
+.srv-grid{display:flex;flex-wrap:wrap;gap:6px}
+.srv-grid button{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:5px 10px;font-size:13.5px;cursor:pointer;min-height:36px;font-family:inherit}
+.srv-grid button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* explainer */
+.explain{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.explain{grid-template-columns:1fr 1fr}}
+.explain .card{margin:0}
+.explain ul{margin:6px 0 0;padding-left:1.25em}
+.explain li{margin:5px 0;font-size:15px}
+.explain p{font-size:15px;margin:6px 0}
+code.k{background:var(--surface2);border-radius:4px;padding:1px 6px;font-size:.92em}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--ink2);font-size:13.5px}
+.hidden{display:none!important}
+.count-line{font-size:14px;color:var(--ink2);margin:0 0 10px}
+/* reverse trace — horizontal flow chart */
+:root{--flow-line:#a89f88}
+@media (prefers-color-scheme: dark){:root{--flow-line:#6b7280}}
+.flow-caption{font-size:13.5px;color:var(--ink2);margin:2px 0 0}
+.flow-caption b{color:var(--ink)}
+.flow-scroll{overflow-x:auto;overflow-y:hidden;padding:14px 6px 16px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.flow-scroll::-webkit-scrollbar{height:8px}
+.flow-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.ft-node{display:flex;align-items:center;width:max-content}
+.ft-box{flex:0 0 auto;display:inline-flex;flex-direction:column;align-items:center;gap:0;background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:7px 13px;font-size:14.5px;line-height:1.4;position:relative;z-index:1;text-align:center}
+.ft-box .ft-title{white-space:nowrap}
+.ft-box b{font-family:"Noto Serif TC",serif;font-size:15.5px}
+.ft-box .ft-meta{font-size:11.5px;color:var(--ink2);white-space:nowrap}
+.ft-box.leaf{border-color:var(--gold);background:var(--surface)}
+.ft-box.root{border-color:var(--accent);border-width:2px;background:var(--surface);box-shadow:0 0 0 3px var(--wu-bg)}
+.ft-box.root b{color:var(--accent)}
+.ft-children{display:flex;flex-direction:column;margin-left:38px;position:relative}
+.ft-children:before{content:"";position:absolute;left:-38px;top:50%;width:19px;height:2px;background:var(--flow-line);margin-top:-1px}
+.ft-child{position:relative;padding:5px 0}
+.ft-child:before{content:"";position:absolute;left:-19px;top:50%;width:19px;height:2px;background:var(--flow-line);margin-top:-1px}
+.ft-child:after{content:"";position:absolute;left:-19px;top:0;bottom:0;width:2px;background:var(--flow-line)}
+.ft-child:first-child:after{top:50%}
+.ft-child:last-child:after{bottom:50%}
+.ft-child:only-child:after{display:none}
+.ft-child:only-child:before{left:-38px;width:38px}
+.origin-summary{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.origin-summary span{background:var(--surface2);border-radius:999px;padding:5px 12px;font-size:13.5px}
+.leaf-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.level-line{font-size:13px;color:var(--ink2);margin:10px 0 2px;font-weight:700;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <h1>三國志KING <span class="king">合服情報</span></h1>
+  <p class="lede">把官網 44 則合服公告全部拆成對照表：哪一天合、哪些伺服器的哪個國家被併進來、合完變成哪一服的哪一國。你所在的伺服器要合服時，先在下方輸入編號，就能立刻看清未來的同國戰友是誰、從哪邊來。</p>
+  <div class="meta-chips">
+    <span>公告期間 <b>2026-06-29 – 2026-12-01</b></span>
+    <span>合服公告 <b>44 則</b></span>
+    <span>合服後伺服器 <b>148 個</b></span>
+    <span>原始服 <b>S1 – S166</b></span>
+    <span>整理日期 <b>2026-12-03</b></span>
+    <span>來源 <a href="https://www.dynastytk.com/king/news.html" target="_blank" rel="noopener">三國志KING 官網・最新資訊</a></span>
+  </div>
+</header>
+
+<section id="lookup-sec">
+  <h2 class="sec"><span class="no">查詢</span>查我的伺服器</h2>
+  <p class="sec-sub">兩種查法：正向追蹤是從你所在的原始服往後看合去哪裡；逆向溯源是從一個最新的合服編號往回拆，以橫向流程圖一路展開到所有組成的原始服。原始服寫 <code class="k">S163</code> 或只打 <code class="k">163</code> 都可以；合服後寫 <code class="k">h1_82</code>、<code class="k">h2_15</code>、<code class="k">h4_1</code> 這種編號。</p>
+  <div class="lookup">
+    <div class="mode-tabs" role="group" aria-label="檢索模式">
+      <button type="button" data-mode="forward" aria-pressed="true">正向追蹤<small>輸入原始服（或任一服）＋國家，看它之後合去哪、同國戰友是誰</small></button>
+      <button type="button" data-mode="reverse" aria-pressed="false">逆向溯源 — 拆回原始服<small>輸入最新合服編號（如 h4_1），逆推回所有組成的最原始伺服器</small></button>
+    </div>
+    <p class="mode-help" id="modeHelp">正向模式：輸入你現在所在的伺服器編號，再選國家。選「全部國家」會一次看完三國各自的去向。</p>
+    <div class="lookup-row">
+      <input type="text" id="q" placeholder="例：163、S163、h1_82、h2_15" autocomplete="off" inputmode="text" aria-label="伺服器編號" />
+      <div class="seg" role="group" aria-label="國家">
+        <button type="button" data-c="" aria-pressed="true">全部</button>
+        <button type="button" data-c="魏" aria-pressed="false">魏</button>
+        <button type="button" data-c="蜀" aria-pressed="false">蜀</button>
+        <button type="button" data-c="吳" aria-pressed="false">吳</button>
+      </div>
+      <button type="button" class="btn-go" id="go">查詢</button>
+    </div>
+    <div class="examples" id="examplesForward">
+      <span>試試看：</span>
+      <button type="button" class="chip-btn" data-ex="S163|蜀">S163 蜀國・12/1 最新合服</button>
+      <button type="button" class="chip-btn" data-ex="S1|魏">S1 魏國・一路合到四合</button>
+      <button type="button" class="chip-btn" data-ex="h2_15|">h2_15 的組成</button>
+      <button type="button" class="chip-btn" data-ex="h1_52|">h1_52 的組成</button>
+    </div>
+    <div class="examples hidden" id="examplesReverse">
+      <span>逆向試試看：</span>
+      <button type="button" class="chip-btn" data-rex="h4_1|">h4_1・四合，拆回全部原始服</button>
+      <button type="button" class="chip-btn" data-rex="h4_8|">h4_8・最新四合</button>
+      <button type="button" class="chip-btn" data-rex="h3_11|">h3_11・三合溯源</button>
+      <button type="button" class="chip-btn" data-rex="h2_15|魏">h2_15 魏國・只拆這一國</button>
+      <button type="button" class="chip-btn" data-rex="h1_82|">h1_82・一合溯源</button>
+    </div>
+    <div id="result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="timeline-sec">
+  <h2 class="sec"><span class="no">總表</span>全部合服時間表</h2>
+  <p class="sec-sub">44 則公告、148 組合服，最新在最上面。每一次合服固定在當天 12:00–14:00 進行數據互通（官方用語），每次的組合都在下面，點日期列可以展開或收合。每一列的讀法：左邊是合服後的國家，右邊是被併進來的「原伺服器＋原國家」。</p>
+  <div class="filters">
+    <button type="button" class="chip-btn" data-gen="" aria-pressed="true">全部世代</button>
+    <button type="button" class="chip-btn" data-gen="1" aria-pressed="false">一合（原始服 → h1）</button>
+    <button type="button" class="chip-btn" data-gen="2" aria-pressed="false">二合（h1 → h2）</button>
+    <button type="button" class="chip-btn" data-gen="3" aria-pressed="false">三合（h2 → h3）</button>
+    <button type="button" class="chip-btn" data-gen="4" aria-pressed="false">四合（h3 → h4）</button>
+    <input type="search" id="tsearch" placeholder="篩選：打伺服器編號，如 h1_52 或 S103" aria-label="篩選時間表" />
+    <button type="button" class="text-btn" id="expandAll">全部展開</button>
+    <button type="button" class="text-btn" id="collapseAll">全部收合</button>
+  </div>
+  <p class="count-line" id="tcount"></p>
+  <div id="timeline"></div>
+</section>
+
+<section id="index-sec">
+  <h2 class="sec"><span class="no">索引</span>合服後伺服器總覽</h2>
+  <p class="sec-sub">148 個合服後伺服器按世代排列，點任一個編號會直接跳到上方查詢：在正向模式看它的組成與後續去向，在逆向溯源模式則會直接把它拆回所有原始服。還沒被下一輪合服併走的，就是目前最新狀態。</p>
+  <div id="srvIndex"></div>
+</section>
+
+<section id="how-sec">
+  <h2 class="sec"><span class="no">說明</span>怎麼讀這張表</h2>
+  <div class="explain">
+    <div class="card">
+      <h3>合服是以「國家」為單位拆開重組</h3>
+      <p>這是整張表最重要的一件事：同一個伺服器的魏、蜀、吳不會一起搬家。以 2026-06-29 第一批為例，S1 的魏國去了 h1_3 的吳國、蜀國去了 h1_1 的魏國、吳國去了 h1_3 的魏國——原服的三國被拆散到不同的新服、還可能換國家。所以查資料一定要「伺服器＋國家」一起查，只查伺服器編號會看錯。</p>
+      <p>世代編號的規則：一合把原始服（S 開頭）併成 h1_ 編號，二合把 h1 併成 h2_，依此類推到四合 h4_。每一輪合完，舊編號就不再是登入後的新服編號，但登入入口不變，照原伺服器進去即可。</p>
+    </div>
+    <div class="card">
+      <h3>官方合服規則重點</h3>
+      <ul>
+        <li>合服後依各國綜合戰力、個人戰力、活躍人數、登入狀態等因素，重新進行國家分配。</li>
+        <li>帳號與角色資訊保留，登入方式不變；每次維修獎勵為黃金 ×1500、補給兌換令 ×15，維修後以遊戲內信件發放。</li>
+        <li>會被清除的：主殿 ≤12 級且一段時間未登入的非活躍角色；世界地圖城池、官職、國令、排行榜等會重設；英雄、裝備、道具、資源與封地建築等級保留。</li>
+        <li>合服當天 05:00 起該批伺服器沒有活動，合完開啟全新活動；未領的獎勵與紅包建議合服前先領完。</li>
+      </ul>
+      <p>完整原文見官網<a href="https://www.dynastytk.com/king/detail.html?id=1446" target="_blank" rel="noopener">〈合服規則〉公告</a>。</p>
+    </div>
+    <div class="card">
+      <h3>編號寫法對照（本頁已統一）</h3>
+      <ul>
+        <li>早期公告把一合寫成「合1_7」，就是後來的 <code class="k">h1_7</code>。</li>
+        <li>有些公告只寫裸數字，如「135 服」就是 <code class="k">S135</code>；寫「S103」與寫「103」是同一服。</li>
+        <li>2026-09-15 公告只寫國名簡稱（魏／蜀／吳），本頁補成魏國／蜀國／吳國，意思相同。</li>
+        <li>2026-10-19 公告把 h2 寫成「2_19」漏了 h，本頁按 <code class="k">h2_19</code> 處理。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>兩處官方原文異常（照實註記）</h3>
+      <ul>
+        <li><b>2026-10-09 合服（h1_68、h1_69）：</b>公告標題寫 10 月 9 日，內文卻寫「10 月 8 日 12:00–14:00」。公告本身在 10/8 下午才發布，若 10/8 中午已合完並不合理，本表以標題的 10 月 9 日為準。</li>
+        <li><b>2026-12-01 合服（h1_82）：</b>蜀國一列原文寫「165服吳國＋165服吳蜀國」，第二項疑為「165服蜀國」誤植，本頁按 S165 吳國＋S165 蜀國呈現，並在此註記原文如此。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>資料來源：三國志KING 官網（喬葳數位）最新資訊區 44 則合服公告，逐篇編號連結見時間表各則的「官方公告 ↗」。本頁是 2026-12-03 的整理快照，之後官方若再發布新的合服公告，不會自動出現在這裡；要看最新一則，請回官網最新資訊確認。</p>
+</footer>
+
+</div>
+<script>
+var EVENTS = [{"id":1447,"date":"2026-06-29","time":"12:00-14:00","title":"2026年6月29日合服公告","groups":[{"result":"h1_1","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S1","country":"蜀"},{"srv":"S6","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S5","country":"蜀"},{"srv":"S10","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S2","country":"魏"},{"srv":"S8","country":"魏"}]}]},{"result":"h1_2","gen":1,"rows":[{"dest":"蜀","sources":[{"srv":"S3","country":"吳"},{"srv":"S11","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S3","country":"蜀"},{"srv":"S7","country":"蜀"}]},{"dest":"魏","sources":[{"srv":"S2","country":"吳"},{"srv":"S3","country":"魏"}]}]},{"result":"h1_3","gen":1,"rows":[{"dest":"蜀","sources":[{"srv":"S7","country":"吳"},{"srv":"S10","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S1","country":"魏"},{"srv":"S7","country":"魏"}]},{"dest":"魏","sources":[{"srv":"S1","country":"吳"},{"srv":"S12","country":"蜀"}]}]},{"result":"h1_4","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S9","country":"魏"},{"srv":"S12","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S6","country":"蜀"},{"srv":"S6","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S4","country":"蜀"},{"srv":"S8","country":"吳"}]}]},{"result":"h1_5","gen":1,"rows":[{"dest":"吳","sources":[{"srv":"S4","country":"吳"},{"srv":"S5","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S9","country":"吳"},{"srv":"S12","country":"魏"}]},{"dest":"魏","sources":[{"srv":"S8","country":"蜀"},{"srv":"S11","country":"蜀"}]}]},{"result":"h1_6","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S10","country":"吳"},{"srv":"S9","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S11","country":"吳"},{"srv":"S2","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S4","country":"魏"},{"srv":"S5","country":"吳"}]}]}]},{"id":1450,"date":"2026-07-01","time":"12:00-14:00","title":"2026年7月01日合服公告","groups":[{"result":"h1_7","gen":1,"rows":[{"dest":"蜀","sources":[{"srv":"S13","country":"吳"},{"srv":"S20","country":"吳"}]},{"dest":"魏","sources":[{"srv":"S14","country":"蜀"},{"srv":"S19","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S17","country":"蜀"},{"srv":"S21","country":"魏"}]}]},{"result":"h1_8","gen":1,"rows":[{"dest":"吳","sources":[{"srv":"S15","country":"蜀"},{"srv":"S19","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S16","country":"魏"},{"srv":"S22","country":"吳"}]},{"dest":"魏","sources":[{"srv":"S17","country":"魏"},{"srv":"S21","country":"吳"}]}]},{"result":"h1_9","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S14","country":"魏"},{"srv":"S14","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S15","country":"吳"},{"srv":"S22","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S20","country":"魏"},{"srv":"S21","country":"蜀"}]}]},{"result":"h1_10","gen":1,"rows":[{"dest":"吳","sources":[{"srv":"S15","country":"魏"},{"srv":"S13","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S16","country":"吳"},{"srv":"S20","country":"蜀"}]},{"dest":"魏","sources":[{"srv":"S18","country":"蜀"},{"srv":"S17","country":"吳"}]}]},{"result":"h1_11","gen":1,"rows":[{"dest":"蜀","sources":[{"srv":"S22","country":"魏"},{"srv":"S13","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S16","country":"蜀"},{"srv":"S19","country":"吳"}]},{"dest":"魏","sources":[{"srv":"S18","country":"魏"},{"srv":"S18","country":"吳"}]}]}]},{"id":1451,"date":"2026-07-03","time":"12:00-14:00","title":"2026年7月03日合服公告","groups":[{"result":"h1_12","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S24","country":"蜀"},{"srv":"S24","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S28","country":"魏"},{"srv":"S25","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S29","country":"魏"},{"srv":"S26","country":"蜀"}]}]},{"result":"h1_13","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S25","country":"吳"},{"srv":"S26","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S27","country":"魏"},{"srv":"S23","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S30","country":"吳"},{"srv":"S29","country":"蜀"}]}]},{"result":"h1_14","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S24","country":"魏"},{"srv":"S28","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S27","country":"蜀"},{"srv":"S29","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S30","country":"魏"},{"srv":"S30","country":"蜀"}]}]},{"result":"h1_15","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S23","country":"蜀"},{"srv":"S27","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S25","country":"魏"},{"srv":"S28","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S26","country":"吳"},{"srv":"S23","country":"吳"}]}]}]},{"id":1459,"date":"2026-07-06","time":"12:00-14:00","title":"2026年7月06日合服公告","groups":[{"result":"h1_16","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S31","country":"吳"},{"srv":"S33","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S34","country":"吳"},{"srv":"S37","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S35","country":"蜀"},{"srv":"S36","country":"蜀"}]}]},{"result":"h1_17","gen":1,"rows":[{"dest":"吳","sources":[{"srv":"S32","country":"魏"},{"srv":"S34","country":"蜀"}]},{"dest":"魏","sources":[{"srv":"S33","country":"魏"},{"srv":"S35","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S35","country":"魏"},{"srv":"S37","country":"吳"}]}]},{"result":"h1_18","gen":1,"rows":[{"dest":"蜀","sources":[{"srv":"S31","country":"魏"},{"srv":"S32","country":"吳"}]},{"dest":"魏","sources":[{"srv":"S31","country":"蜀"},{"srv":"S33","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S34","country":"魏"},{"srv":"S36","country":"魏"}]}]},{"result":"h1_19","gen":1,"rows":[{"dest":"蜀","sources":[{"srv":"S32","country":"蜀"},{"srv":"S36","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S37","country":"蜀"},{"srv":"S38","country":"吳"}]},{"dest":"魏","sources":[{"srv":"S38","country":"蜀"},{"srv":"S38","country":"魏"}]}]}]},{"id":1467,"date":"2026-07-10","time":"12:00-14:00","title":"2026年7月10日合服公告","groups":[{"result":"h1_20","gen":1,"rows":[{"dest":"吳","sources":[{"srv":"S48","country":"吳"},{"srv":"S39","country":"魏"}]},{"dest":"魏","sources":[{"srv":"S46","country":"蜀"},{"srv":"S41","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S43","country":"吳"},{"srv":"S43","country":"魏"}]}]},{"result":"h1_21","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S40","country":"蜀"},{"srv":"S45","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S42","country":"吳"},{"srv":"S47","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S44","country":"蜀"},{"srv":"S48","country":"魏"}]}]},{"result":"h1_22","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S40","country":"吳"},{"srv":"S39","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S46","country":"魏"},{"srv":"S44","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S44","country":"魏"},{"srv":"S41","country":"蜀"}]}]},{"result":"h1_23","gen":1,"rows":[{"dest":"吳","sources":[{"srv":"S46","country":"吳"},{"srv":"S40","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S47","country":"蜀"},{"srv":"S41","country":"魏"}]},{"dest":"魏","sources":[{"srv":"S48","country":"蜀"},{"srv":"S45","country":"魏"}]}]},{"result":"h1_24","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S42","country":"魏"},{"srv":"S43","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S42","country":"蜀"},{"srv":"S45","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S47","country":"魏"},{"srv":"S39","country":"蜀"}]}]}]},{"id":1472,"date":"2026-07-14","time":"12:00-14:00","title":"2026年7月14日合服公告","groups":[{"result":"h1_25","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S50","country":"吳"},{"srv":"S51","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S55","country":"吳"},{"srv":"S52","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S49","country":"蜀"},{"srv":"S54","country":"魏"}]}]},{"result":"h1_26","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S53","country":"蜀"},{"srv":"S56","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S49","country":"吳"},{"srv":"S54","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S55","country":"魏"},{"srv":"S56","country":"蜀"}]}]},{"result":"h1_27","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S54","country":"吳"},{"srv":"S53","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S56","country":"吳"},{"srv":"S49","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S50","country":"蜀"},{"srv":"S51","country":"吳"}]}]},{"result":"h1_28","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S55","country":"蜀"},{"srv":"S52","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S53","country":"魏"},{"srv":"S51","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S50","country":"魏"},{"srv":"S52","country":"吳"}]}]}]},{"id":1490,"date":"2026-07-17","time":"12:00-14:00","title":"2026年7月17日合服公告","groups":[{"result":"h1_29","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S60","country":"蜀"},{"srv":"S59","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S59","country":"魏"},{"srv":"S62","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S61","country":"蜀"},{"srv":"S58","country":"蜀"}]}]},{"result":"h1_30","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S57","country":"蜀"},{"srv":"S57","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S58","country":"魏"},{"srv":"S61","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S59","country":"蜀"},{"srv":"S58","country":"吳"}]}]},{"result":"h1_31","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S60","country":"吳"},{"srv":"S62","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S62","country":"魏"},{"srv":"S57","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S61","country":"吳"},{"srv":"S60","country":"魏"}]}]}]},{"id":1477,"date":"2026-07-22","time":"12:00-14:00","title":"2026年7月22日合服公告","groups":[{"result":"h1_32","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S64","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S63","country":"魏"},{"srv":"S63","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S68","country":"吳"},{"srv":"S67","country":"魏"},{"srv":"S67","country":"蜀"}]}]},{"result":"h1_33","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S63","country":"蜀"},{"srv":"S68","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S65","country":"魏"},{"srv":"S66","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S66","country":"蜀"},{"srv":"S68","country":"魏"}]}]},{"result":"h1_34","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S64","country":"吳"},{"srv":"S65","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S67","country":"吳"},{"srv":"S64","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S66","country":"吳"},{"srv":"S65","country":"吳"}]}]}]},{"id":1492,"date":"2026-07-28","time":"12:00-14:00","title":"2026年7月28日合服公告","groups":[{"result":"h1_35","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S69","country":"蜀"},{"srv":"S70","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S72","country":"吳"},{"srv":"S71","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S70","country":"魏"},{"srv":"S71","country":"魏"}]}]},{"result":"h1_36","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S74","country":"吳"},{"srv":"S72","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S70","country":"吳"},{"srv":"S74","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S69","country":"吳"},{"srv":"S71","country":"吳"}]}]},{"result":"h1_37","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S73","country":"魏"},{"srv":"S73","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S74","country":"魏"},{"srv":"S72","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S69","country":"魏"},{"srv":"S73","country":"吳"}]}]}]},{"id":1503,"date":"2026-07-31","time":"12:00-14:00","title":"2026年7月31日合服公告","groups":[{"result":"h2_1","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_1","country":"吳"},{"srv":"h1_10","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h1_2","country":"魏"},{"srv":"h1_5","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_3","country":"蜀"},{"srv":"h1_1","country":"蜀"}]}]},{"result":"h2_2","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_2","country":"蜀"},{"srv":"h1_3","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h1_4","country":"蜀"},{"srv":"h1_6","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h1_1","country":"魏"},{"srv":"h1_5","country":"蜀"}]}]},{"result":"h2_3","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_2","country":"吳"},{"srv":"h1_9","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h1_3","country":"吳"},{"srv":"h1_7","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h1_4","country":"魏"},{"srv":"h1_9","country":"魏"}]}]},{"result":"h2_4","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_8","country":"吳"},{"srv":"h1_7","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_6","country":"魏"},{"srv":"h1_10","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h1_7","country":"魏"},{"srv":"h1_10","country":"魏"}]}]},{"result":"h2_5","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_5","country":"吳"},{"srv":"h1_9","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_8","country":"魏"},{"srv":"h1_8","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h1_6","country":"蜀"},{"srv":"h1_4","country":"吳"}]}]}]},{"id":1507,"date":"2026-08-03","time":"12:00-14:00","title":"2026年8月03日合服公告","groups":[{"result":"h1_38","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S78","country":"魏"},{"srv":"S75","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S77","country":"蜀"},{"srv":"S80","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S79","country":"吳"},{"srv":"S76","country":"魏"}]}]},{"result":"h1_39","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S76","country":"吳"},{"srv":"S80","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S75","country":"魏"},{"srv":"S79","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S78","country":"蜀"},{"srv":"S76","country":"蜀"}]}]},{"result":"h1_40","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S78","country":"吳"},{"srv":"S80","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S77","country":"魏"},{"srv":"S77","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S79","country":"魏"},{"srv":"S75","country":"蜀"}]}]}]},{"id":1508,"date":"2026-08-04","time":"12:00-14:00","title":"2026年8月04日合服公告","groups":[{"result":"h2_6","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_12","country":"吳"},{"srv":"h1_17","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_12","country":"魏"},{"srv":"h1_15","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h1_14","country":"蜀"},{"srv":"h1_15","country":"魏"}]}]},{"result":"h2_7","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_16","country":"蜀"},{"srv":"h1_18","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_16","country":"吳"},{"srv":"h1_11","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h1_13","country":"吳"},{"srv":"h1_11","country":"魏"}]}]},{"result":"h2_8","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_14","country":"魏"},{"srv":"h1_18","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h1_17","country":"魏"},{"srv":"h1_15","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h1_12","country":"蜀"},{"srv":"h1_16","country":"魏"}]}]},{"result":"h2_9","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_13","country":"蜀"},{"srv":"h1_14","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_18","country":"蜀"},{"srv":"h1_17","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h1_11","country":"吳"},{"srv":"h1_13","country":"魏"}]}]}]},{"id":1515,"date":"2026-08-06","time":"12:00-14:00","title":"2026年8月06日合服公告","groups":[{"result":"h1_41","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S82","country":"吳"},{"srv":"S84","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S83","country":"吳"},{"srv":"S84","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S83","country":"蜀"},{"srv":"S82","country":"魏"}]}]},{"result":"h1_42","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S81","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S82","country":"蜀"},{"srv":"S81","country":"吳"},{"srv":"S81","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S83","country":"魏"},{"srv":"S84","country":"蜀"}]}]}]},{"id":1523,"date":"2026-08-07","time":"12:00-14:00","title":"2026年8月07日合服公告","groups":[{"result":"h2_10","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_20","country":"蜀"},{"srv":"h1_22","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h1_23","country":"吳"},{"srv":"h1_19","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_22","country":"吳"},{"srv":"h1_22","country":"蜀"}]}]},{"result":"h2_11","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_20","country":"吳"},{"srv":"h1_19","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_20","country":"魏"},{"srv":"h1_21","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h1_23","country":"蜀"},{"srv":"h1_21","country":"吳"}]}]},{"result":"h2_12","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_21","country":"魏"},{"srv":"h1_24","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_23","country":"魏"},{"srv":"h1_24","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_19","country":"蜀"},{"srv":"h1_24","country":"蜀"}]}]}]},{"id":1532,"date":"2026-08-12","time":"12:00-14:00","title":"2026年8月12日合服公告","groups":[{"result":"h1_43","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S90","country":"蜀"},{"srv":"S86","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S85","country":"魏"},{"srv":"S87","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S87","country":"魏"},{"srv":"S89","country":"魏"}]}]},{"result":"h1_44","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S87","country":"吳"},{"srv":"S85","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S88","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S90","country":"魏"},{"srv":"S89","country":"吳"}]}]},{"result":"h1_45","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S89","country":"蜀"},{"srv":"S90","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S88","country":"蜀"},{"srv":"S86","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S85","country":"蜀"},{"srv":"S88","country":"魏"},{"srv":"S86","country":"吳"}]}]},{"result":"h2_13","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_28","country":"蜀"},{"srv":"h1_27","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_28","country":"魏"},{"srv":"h1_26","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h1_25","country":"蜀"},{"srv":"h1_26","country":"蜀"}]}]},{"result":"h2_14","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_27","country":"蜀"},{"srv":"h1_25","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_28","country":"吳"},{"srv":"h1_26","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_25","country":"魏"},{"srv":"h1_27","country":"魏"}]}]}]},{"id":1540,"date":"2026-08-17","time":"12:00-14:00","title":"2026年8月17日合服公告","groups":[{"result":"h1_46","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S95","country":"蜀"},{"srv":"S96","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S92","country":"魏"},{"srv":"S95","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S91","country":"魏"},{"srv":"S92","country":"蜀"}]}]},{"result":"h1_47","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S92","country":"吳"},{"srv":"S91","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S96","country":"魏"},{"srv":"S95","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S93","country":"蜀"},{"srv":"S94","country":"吳"}]}]},{"result":"h1_48","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S93","country":"吳"},{"srv":"S91","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S94","country":"蜀"},{"srv":"S96","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S93","country":"魏"},{"srv":"S94","country":"魏"}]}]}]},{"id":1543,"date":"2026-08-19","time":"12:00-14:00","title":"2026年8月19日合服公告","groups":[{"result":"h2_15","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_29","country":"蜀"},{"srv":"h1_31","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h1_30","country":"吳"},{"srv":"h1_34","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_32","country":"吳"},{"srv":"h1_34","country":"蜀"}]}]},{"result":"h2_16","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_30","country":"魏"},{"srv":"h1_34","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_29","country":"吳"},{"srv":"h1_32","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_33","country":"吳"},{"srv":"h1_33","country":"魏"}]}]},{"result":"h2_17","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_30","country":"蜀"},{"srv":"h1_33","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h1_29","country":"魏"},{"srv":"h1_31","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h1_32","country":"蜀"},{"srv":"h1_31","country":"魏"}]}]}]},{"id":1547,"date":"2026-08-24","time":"12:00-14:00","title":"2026年8月24日合服公告","groups":[{"result":"h1_49","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S98","country":"蜀"},{"srv":"S97","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S99","country":"魏"},{"srv":"S102","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S97","country":"魏"},{"srv":"S99","country":"蜀"}]}]},{"result":"h1_50","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S100","country":"吳"},{"srv":"S101","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S99","country":"吳"},{"srv":"S102","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S97","country":"吳"},{"srv":"S98","country":"吳"}]}]},{"result":"h1_51","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S100","country":"蜀"},{"srv":"S101","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S101","country":"吳"},{"srv":"S102","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S98","country":"魏"},{"srv":"S100","country":"魏"}]}]}]},{"id":1557,"date":"2026-08-28","time":"12:00-14:00","title":"2026年8月28日合服公告","groups":[{"result":"h1_52","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S103","country":"蜀"},{"srv":"S108","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S104","country":"吳"},{"srv":"S107","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S106","country":"魏"},{"srv":"S107","country":"魏"}]}]},{"result":"h1_53","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S107","country":"吳"},{"srv":"S108","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S105","country":"吳"},{"srv":"S103","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S104","country":"蜀"},{"srv":"S105","country":"魏"}]}]},{"result":"h1_54","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S103","country":"吳"},{"srv":"S108","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S104","country":"魏"},{"srv":"S106","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S105","country":"蜀"},{"srv":"S106","country":"蜀"}]}]}]},{"id":1559,"date":"2026-08-31","time":"12:00-14:00","title":"2026年8月31日合服公告","groups":[{"result":"h2_18","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_38","country":"吳"},{"srv":"h1_40","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h1_38","country":"魏"},{"srv":"h1_37","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_35","country":"蜀"},{"srv":"h1_39","country":"吳"}]}]},{"result":"h2_19","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_36","country":"魏"},{"srv":"h1_40","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_35","country":"吳"},{"srv":"h1_40","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_38","country":"蜀"},{"srv":"h1_35","country":"魏"}]}]},{"result":"h2_20","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_36","country":"蜀"},{"srv":"h1_39","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h1_36","country":"吳"},{"srv":"h1_37","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h1_39","country":"魏"},{"srv":"h1_37","country":"蜀"}]}]}]},{"id":1561,"date":"2026-09-03","time":"12:00-14:00","title":"2026年9月3日合服公告","groups":[{"result":"h1_55","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S110","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S113","country":"魏"},{"srv":"S109","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S112","country":"蜀"},{"srv":"S111","country":"魏"}]}]},{"result":"h1_56","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S109","country":"蜀"},{"srv":"S110","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S113","country":"蜀"},{"srv":"S109","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S114","country":"魏"},{"srv":"S112","country":"吳"}]}]},{"result":"h1_57","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S113","country":"吳"},{"srv":"S110","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S111","country":"蜀"},{"srv":"S114","country":"吳"},{"srv":"S114","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S112","country":"魏"},{"srv":"S111","country":"吳"}]}]}]},{"id":1575,"date":"2026-09-08","time":"12:00-14:00","title":"2026年9月8日合服公告","groups":[{"result":"h2_21","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_43","country":"吳"},{"srv":"h1_42","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h1_41","country":"吳"},{"srv":"h1_44","country":"吳"},{"srv":"h1_45","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_44","country":"蜀"},{"srv":"h1_42","country":"吳"}]}]},{"result":"h2_22","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_43","country":"魏"},{"srv":"h1_45","country":"吳"},{"srv":"h1_42","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h1_41","country":"蜀"},{"srv":"h1_44","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_41","country":"魏"},{"srv":"h1_43","country":"蜀"},{"srv":"h1_45","country":"蜀"}]}]}]},{"id":1576,"date":"2026-09-09","time":"12:00-14:00","title":"2026年9月9日合服公告","groups":[{"result":"h1_58","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S115","country":"蜀"},{"srv":"S118","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S116","country":"蜀"},{"srv":"S119","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S117","country":"蜀"},{"srv":"S118","country":"蜀"}]}]},{"result":"h1_59","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S119","country":"吳"},{"srv":"S120","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S120","country":"魏"},{"srv":"S117","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S115","country":"魏"},{"srv":"S116","country":"魏"}]}]},{"result":"h1_60","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S116","country":"吳"},{"srv":"S117","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S115","country":"吳"},{"srv":"S118","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S119","country":"魏"},{"srv":"S120","country":"蜀"}]}]}]},{"id":1581,"date":"2026-09-15","time":"12:00-14:00","title":"2026年9月15日合服公告","groups":[{"result":"h1_61","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S125","country":"吳"},{"srv":"S123","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S122","country":"魏"},{"srv":"S126","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S125","country":"魏"},{"srv":"S123","country":"魏"}]}]},{"result":"h1_62","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S121","country":"蜀"},{"srv":"S122","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S123","country":"蜀"},{"srv":"S124","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S121","country":"魏"},{"srv":"S124","country":"蜀"}]}]},{"result":"h1_63","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S121","country":"吳"},{"srv":"S124","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S126","country":"吳"},{"srv":"S126","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S122","country":"蜀"},{"srv":"S125","country":"蜀"}]}]}]},{"id":1582,"date":"2026-09-16","time":"12:00-14:00","title":"2026年9月16日合服公告","groups":[{"result":"h3_1","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_1","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h2_10","country":"魏"},{"srv":"h2_12","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h2_1","country":"蜀"}]}]},{"result":"h3_2","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_2","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h2_5","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h2_6","country":"魏"},{"srv":"h2_9","country":"吳"}]}]},{"result":"h3_3","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_2","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h2_6","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h2_11","country":"魏"}]}]},{"result":"h3_4","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_3","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h2_1","country":"吳"},{"srv":"h2_10","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h2_8","country":"吳"},{"srv":"h2_5","country":"吳"}]}]},{"result":"h3_5","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_5","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h2_6","country":"蜀"},{"srv":"h2_12","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h2_11","country":"吳"},{"srv":"h2_9","country":"蜀"}]}]},{"result":"h3_6","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_3","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h2_4","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h2_7","country":"魏"}]}]},{"result":"h3_7","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_2","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h2_7","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h2_11","country":"蜀"}]}]},{"result":"h3_8","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_4","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h2_8","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h2_9","country":"魏"}]}]},{"result":"h3_9","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_3","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h2_4","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h2_7","country":"蜀"}]}]},{"result":"h3_10","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_10","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h2_12","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h2_8","country":"魏"}]}]}]},{"id":1591,"date":"2026-09-20","time":"12:00-14:00","title":"2026年9月20日合服公告","groups":[{"result":"h1_64","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S128","country":"吳"},{"srv":"S130","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S129","country":"魏"},{"srv":"S128","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S130","country":"吳"},{"srv":"S127","country":"魏"}]}]},{"result":"h1_65","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S127","country":"吳"},{"srv":"S129","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S128","country":"魏"},{"srv":"S127","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S130","country":"蜀"},{"srv":"S129","country":"吳"}]}]},{"result":"h2_23","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_46","country":"魏"},{"srv":"h1_48","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_49","country":"蜀"},{"srv":"h1_47","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_50","country":"吳"},{"srv":"h1_51","country":"蜀"}]}]},{"result":"h2_24","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_47","country":"蜀"},{"srv":"h1_51","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h1_49","country":"吳"},{"srv":"h1_51","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h1_50","country":"魏"},{"srv":"h1_48","country":"魏"}]}]},{"result":"h2_25","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_47","country":"吳"},{"srv":"h1_46","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h1_46","country":"吳"},{"srv":"h1_49","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_50","country":"蜀"},{"srv":"h1_48","country":"蜀"}]}]}]},{"id":1604,"date":"2026-09-28","time":"12:00-14:00","title":"2026年9月28日合服公告","groups":[{"result":"h1_66","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S131","country":"魏"},{"srv":"S133","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S132","country":"吳"},{"srv":"S134","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S132","country":"蜀"},{"srv":"S133","country":"吳"}]}]},{"result":"h1_67","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S132","country":"魏"},{"srv":"S131","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S131","country":"蜀"},{"srv":"S134","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S134","country":"吳"},{"srv":"S133","country":"魏"}]}]}]},{"id":1605,"date":"2026-09-29","time":"12:00-14:00","title":"2026年9月29日合服公告","groups":[{"result":"h3_11","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_15","country":"吳"},{"srv":"h2_14","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h2_14","country":"蜀"},{"srv":"h2_15","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h2_13","country":"吳"},{"srv":"h2_17","country":"魏"}]}]},{"result":"h3_12","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_14","country":"吳"},{"srv":"h2_16","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h2_13","country":"蜀"},{"srv":"h2_16","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h2_13","country":"魏"},{"srv":"h2_15","country":"蜀"}]}]},{"result":"h3_13","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_16","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h2_17","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h2_17","country":"吳"}]}]}]},{"id":1606,"date":"2026-09-30","time":"12:00-14:00","title":"2026年9月30日合服公告","groups":[{"result":"h2_26","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_52","country":"魏"},{"srv":"h1_56","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h1_55","country":"蜀"},{"srv":"h1_54","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h1_52","country":"蜀"},{"srv":"h1_57","country":"魏"}]}]},{"result":"h2_27","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_52","country":"吳"},{"srv":"h1_57","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_53","country":"魏"},{"srv":"h1_57","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h1_55","country":"吳"},{"srv":"h1_54","country":"魏"}]}]},{"result":"h2_28","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_53","country":"吳"},{"srv":"h1_56","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_55","country":"魏"},{"srv":"h1_54","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h1_56","country":"蜀"},{"srv":"h1_53","country":"蜀"}]}]}]},{"id":1611,"date":"2026-10-09","time":"12:00-14:00","title":"2026年10月9日合服公告","groups":[{"result":"h1_68","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S135","country":"魏"},{"srv":"S136","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S136","country":"蜀"},{"srv":"S137","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S135","country":"吳"},{"srv":"S137","country":"蜀"}]}]},{"result":"h1_69","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S137","country":"吳"},{"srv":"S136","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S135","country":"蜀"},{"srv":"S138","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S138","country":"蜀"},{"srv":"S138","country":"魏"}]}]}]},{"id":1618,"date":"2026-10-12","time":"12:00-14:00","title":"2026年10月12日合服公告","groups":[{"result":"h2_29","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_58","country":"魏"},{"srv":"h1_60","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_58","country":"蜀"},{"srv":"h1_63","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h1_61","country":"吳"},{"srv":"h1_61","country":"魏"}]}]},{"result":"h2_30","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_58","country":"吳"},{"srv":"h1_60","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h1_59","country":"魏"},{"srv":"h1_60","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_59","country":"吳"},{"srv":"h1_62","country":"吳"}]}]},{"result":"h2_31","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_59","country":"蜀"},{"srv":"h1_63","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h1_62","country":"蜀"},{"srv":"h1_63","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h1_61","country":"蜀"},{"srv":"h1_62","country":"魏"}]}]}]},{"id":1624,"date":"2026-10-14","time":"12:00-14:00","title":"2026年10月14日合服公告","groups":[{"result":"h1_70","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S139","country":"魏"},{"srv":"S142","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S141","country":"吳"},{"srv":"S139","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S140","country":"吳"},{"srv":"S140","country":"魏"}]}]},{"result":"h1_71","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S142","country":"魏"},{"srv":"S141","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S141","country":"蜀"},{"srv":"S140","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S139","country":"蜀"},{"srv":"S142","country":"吳"}]}]}]},{"id":1629,"date":"2026-10-19","time":"12:00-14:00","title":"2026年10月19日合服公告","groups":[{"result":"h3_14","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_19","country":"吳"},{"srv":"h2_18","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h2_18","country":"蜀"},{"srv":"h2_21","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h2_19","country":"蜀"},{"srv":"h2_22","country":"魏"}]}]},{"result":"h3_15","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_21","country":"蜀"},{"srv":"h2_20","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h2_21","country":"吳"},{"srv":"h2_23","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h2_22","country":"吳"},{"srv":"h2_20","country":"蜀"}]}]},{"result":"h3_16","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_19","country":"魏"},{"srv":"h2_23","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h2_23","country":"蜀"},{"srv":"h2_22","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h2_18","country":"吳"},{"srv":"h2_20","country":"魏"}]}]}]},{"id":1634,"date":"2026-10-22","time":"12:00-14:00","title":"2026年10月22日合服公告","groups":[{"result":"h1_72","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S143","country":"蜀"},{"srv":"S146","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S144","country":"魏"},{"srv":"S145","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S145","country":"魏"},{"srv":"S143","country":"魏"}]}]},{"result":"h1_73","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S143","country":"吳"},{"srv":"S144","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S145","country":"吳"},{"srv":"S146","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S146","country":"吳"},{"srv":"S144","country":"吳"}]}]}]},{"id":1640,"date":"2026-10-26","time":"12:00-14:00","title":"2026年10月26日合服公告","groups":[{"result":"h2_32","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_65","country":"蜀"},{"srv":"h1_67","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h1_66","country":"魏"},{"srv":"h1_65","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_67","country":"吳"},{"srv":"h1_64","country":"吳"}]}]},{"result":"h2_33","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_67","country":"蜀"},{"srv":"h1_64","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h1_66","country":"吳"},{"srv":"h1_64","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_65","country":"吳"},{"srv":"h1_66","country":"蜀"}]}]}]},{"id":1650,"date":"2026-10-30","time":"12:00-14:00","title":"2026年10月30日合服公告","groups":[{"result":"h1_74","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S148","country":"魏"},{"srv":"S150","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S149","country":"吳"},{"srv":"S148","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S147","country":"吳"},{"srv":"S149","country":"蜀"}]}]},{"result":"h1_75","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S148","country":"蜀"},{"srv":"S147","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S150","country":"蜀"},{"srv":"S150","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S149","country":"魏"},{"srv":"S147","country":"蜀"}]}]}]},{"id":1657,"date":"2026-11-05","time":"12:00-14:00","title":"2026年11月5日合服公告","groups":[{"result":"h3_17","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_25","country":"蜀"},{"srv":"h2_25","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h2_24","country":"魏"},{"srv":"h2_24","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h2_24","country":"蜀"},{"srv":"h2_25","country":"魏"}]}]},{"result":"h4_1","gen":4,"rows":[{"dest":"魏","sources":[{"srv":"h3_1","country":"蜀"},{"srv":"h3_9","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h3_5","country":"蜀"},{"srv":"h3_10","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h3_4","country":"魏"},{"srv":"h3_2","country":"魏"}]}]},{"result":"h4_2","gen":4,"rows":[{"dest":"魏","sources":[{"srv":"h3_1","country":"吳"},{"srv":"h3_6","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h3_2","country":"吳"},{"srv":"h3_7","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h3_3","country":"魏"},{"srv":"h3_8","country":"蜀"}]}]},{"result":"h4_3","gen":4,"rows":[{"dest":"魏","sources":[{"srv":"h3_1","country":"魏"},{"srv":"h3_10","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h3_2","country":"蜀"},{"srv":"h3_4","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h3_3","country":"吳"},{"srv":"h3_5","country":"魏"}]}]},{"result":"h4_4","gen":4,"rows":[{"dest":"魏","sources":[{"srv":"h3_4","country":"蜀"},{"srv":"h3_5","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h3_6","country":"魏"},{"srv":"h3_9","country":"吳"}]},{"dest":"吳","sources":[{"srv":"h3_7","country":"魏"},{"srv":"h3_8","country":"吳"}]}]},{"result":"h4_5","gen":4,"rows":[{"dest":"魏","sources":[{"srv":"h3_7","country":"吳"},{"srv":"h3_3","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h3_8","country":"魏"},{"srv":"h3_6","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h3_9","country":"魏"},{"srv":"h3_10","country":"吳"}]}]}]},{"id":1660,"date":"2026-11-09","time":"12:00-14:00","title":"2026年11月9日合服公告","groups":[{"result":"h1_76","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S152","country":"蜀"},{"srv":"S153","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S154","country":"吳"},{"srv":"S151","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S151","country":"魏"},{"srv":"S154","country":"蜀"}]}]},{"result":"h1_77","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S153","country":"蜀"},{"srv":"S154","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S153","country":"魏"},{"srv":"S152","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S152","country":"魏"},{"srv":"S151","country":"蜀"}]}]},{"result":"h2_34","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_68","country":"魏"},{"srv":"h1_69","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h1_69","country":"吳"},{"srv":"h1_70","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h1_70","country":"魏"},{"srv":"h1_70","country":"吳"}]}]},{"result":"h2_35","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_68","country":"吳"},{"srv":"h1_71","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h1_68","country":"蜀"},{"srv":"h1_69","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_71","country":"魏"},{"srv":"h1_71","country":"吳"}]}]}]},{"id":1668,"date":"2026-11-16","time":"12:00-14:00","title":"2026年11月16日合服公告","groups":[{"result":"h1_78","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S156","country":"蜀"},{"srv":"S158","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"S155","country":"蜀"},{"srv":"S155","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S157","country":"蜀"},{"srv":"S158","country":"魏"}]}]},{"result":"h1_79","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S156","country":"魏"},{"srv":"S158","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S155","country":"吳"},{"srv":"S157","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S156","country":"吳"},{"srv":"S157","country":"吳"}]}]}]},{"id":1688,"date":"2026-11-20","time":"12:00-14:00","title":"2026年11月20日合服公告","groups":[{"result":"h3_18","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_29","country":"魏"},{"srv":"h2_30","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h2_29","country":"吳"},{"srv":"h2_27","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h2_26","country":"吳"},{"srv":"h2_26","country":"蜀"}]}]},{"result":"h3_19","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_29","country":"蜀"},{"srv":"h2_31","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h2_26","country":"魏"},{"srv":"h2_28","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h2_31","country":"蜀"},{"srv":"h2_30","country":"蜀"}]}]},{"result":"h3_20","gen":3,"rows":[{"dest":"魏","sources":[{"srv":"h2_27","country":"魏"},{"srv":"h2_31","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h2_28","country":"吳"},{"srv":"h2_28","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h2_27","country":"吳"},{"srv":"h2_30","country":"魏"}]}]}]},{"id":1694,"date":"2026-11-23","time":"12:00-14:00","title":"2026年11月23日合服公告","groups":[{"result":"h1_80","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S159","country":"吳"},{"srv":"S162","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S160","country":"蜀"},{"srv":"S161","country":"吳"}]},{"dest":"吳","sources":[{"srv":"S160","country":"魏"},{"srv":"S162","country":"吳"}]}]},{"result":"h1_81","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S161","country":"蜀"},{"srv":"S159","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S160","country":"吳"},{"srv":"S161","country":"魏"}]},{"dest":"吳","sources":[{"srv":"S162","country":"魏"},{"srv":"S159","country":"蜀"}]}]}]},{"id":1696,"date":"2026-11-25","time":"12:00-14:00","title":"2026年11月25日合服公告","groups":[{"result":"h2_36","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_73","country":"吳"},{"srv":"h1_74","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_72","country":"吳"},{"srv":"h1_75","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_74","country":"蜀"},{"srv":"h1_73","country":"蜀"}]}]},{"result":"h2_37","gen":2,"rows":[{"dest":"魏","sources":[{"srv":"h1_72","country":"蜀"},{"srv":"h1_75","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h1_73","country":"魏"},{"srv":"h1_74","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h1_72","country":"魏"},{"srv":"h1_75","country":"蜀"}]}]}]},{"id":1698,"date":"2026-11-27","time":"12:00-14:00","title":"2026年11月27日合服公告","groups":[{"result":"h4_6","gen":4,"rows":[{"dest":"魏","sources":[{"srv":"h3_14","country":"魏"},{"srv":"h3_15","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"h3_14","country":"蜀"},{"srv":"h3_16","country":"魏"}]},{"dest":"吳","sources":[{"srv":"h3_12","country":"蜀"},{"srv":"h3_13","country":"蜀"}]}]},{"result":"h4_7","gen":4,"rows":[{"dest":"魏","sources":[{"srv":"h3_14","country":"吳"},{"srv":"h3_13","country":"吳"}]},{"dest":"蜀","sources":[{"srv":"h3_12","country":"吳"},{"srv":"h3_11","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h3_13","country":"魏"},{"srv":"h3_16","country":"吳"}]}]},{"result":"h4_8","gen":4,"rows":[{"dest":"魏","sources":[{"srv":"h3_11","country":"吳"},{"srv":"h3_16","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"h3_11","country":"魏"},{"srv":"h3_15","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"h3_12","country":"魏"},{"srv":"h3_15","country":"吳"}]}]}]},{"id":1704,"date":"2026-12-01","time":"12:00-14:00","title":"2026年12月1日合服公告","groups":[{"result":"h1_82","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S163","country":"蜀"}]},{"dest":"蜀","sources":[{"srv":"S165","country":"吳"},{"srv":"S165","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S164","country":"魏"},{"srv":"S166","country":"吳"}]}]},{"result":"h1_83","gen":1,"rows":[{"dest":"魏","sources":[{"srv":"S166","country":"蜀"},{"srv":"S165","country":"魏"}]},{"dest":"蜀","sources":[{"srv":"S164","country":"吳"},{"srv":"S164","country":"蜀"}]},{"dest":"吳","sources":[{"srv":"S163","country":"吳"},{"srv":"S163","country":"魏"},{"srv":"S166","country":"魏"}]}]}]}];
+</script>
+<script>
+(function(){
+"use strict";
+var GENNAME={1:"一合",2:"二合",3:"三合",4:"四合"};
+var COUNTRIES=["魏","蜀","吳"];
+var WEEK=["日","一","二","三","四","五","六"];
+
+/* ---------- indexes ---------- */
+var groupByResult={};   // result -> {event, group}
+var forward={};         // "srv|country" -> {event, group, row}
+EVENTS.forEach(function(ev){
+  ev.groups.forEach(function(g){
+    groupByResult[g.result]={event:ev, group:g};
+    g.rows.forEach(function(r){
+      r.sources.forEach(function(s){
+        forward[s.srv+"|"+s.country]={event:ev, group:g, row:r};
+      });
+    });
+  });
+});
+function wk(dateStr){
+  var p=dateStr.split("-");
+  var d=new Date(+p[0], +p[1]-1, +p[2]);
+  return "週"+WEEK[d.getDay()];
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function srcChip(s, meKey){
+  var me = meKey && (s.srv+"|"+s.country)===meKey ? " me":"";
+  return '<span class="src'+me+'"><span class="dot '+s.country+'"></span>'+esc(s.srv)+' <span class="cn">'+s.country+'國</span></span>';
+}
+function rowHTML(r, meKey){
+  var parts=r.sources.map(function(s){return srcChip(s, meKey);}).join('<span class="plus">＋</span>');
+  return '<div class="rowline"><div class="dest '+r.dest+'"><small>合服後</small>'+r.dest+'國</div><div class="srcs">'+parts+'</div></div>';
+}
+function groupRowsHTML(g, meKey){
+  return '<div class="rows">'+g.rows.map(function(r){return rowHTML(r, meKey);}).join("")+'</div>';
+}
+function detailLink(id){return "https://www.dynastytk.com/king/detail.html?id="+id;}
+
+/* ---------- lookup ---------- */
+var country="";
+var mode="forward";
+function normalize(q){
+  q=q.trim().toLowerCase().replace(/\s+/g,"").replace(/服/g,"").replace(/國/g,"");
+  if(!q) return null;
+  var m=q.match(/^(?:h|合)?(\d+)_(\d+)$/);
+  if(m) return "h"+m[1]+"_"+m[2];
+  m=q.match(/^s(\d+)$/);
+  if(m) return "S"+(+m[1]);
+  m=q.match(/^(\d+)$/);
+  if(m) return "S"+(+m[1]);
+  return null;
+}
+function chainFor(srv, ctry){
+  var steps=[]; var cur={srv:srv, country:ctry}; var guard=0;
+  while(guard++<8){
+    var f=forward[cur.srv+"|"+cur.country];
+    if(!f) break;
+    steps.push({from:{srv:cur.srv,country:cur.country}, step:f});
+    cur={srv:f.group.result, country:f.row.dest};
+  }
+  return {steps:steps, end:cur};
+}
+function matesHTML(stepObj, myKey){
+  var row=stepObj.step.row, g=stepObj.step.group;
+  var mates=row.sources.filter(function(s){return (s.srv+"|"+s.country)!==myKey;});
+  var html="";
+  if(mates.length){
+    html+='<div class="mates"><span class="tag mate">同國戰友</span>合服後與你同國的有：'+mates.map(function(s){return srcChip(s,null);}).join(" ")+'</div>';
+  }else{
+    html+='<div class="mates"><span class="tag mate">同國戰友</span>這一國只有你原來的國家單位被併入，沒有其他來源。</div>';
+  }
+  var others=g.rows.filter(function(r){return r!==row;}).map(function(r){
+    return r.dest+"國（"+r.sources.map(function(s){return s.srv+" "+s.country;}).join("、")+"）";
+  }).join("；");
+  html+='<div class="mates"><span class="tag foe">同服鄰國</span>同一個新服 '+g.result+' 的其他國家：'+esc(others)+'</div>';
+  return html;
+}
+/* ---------- reverse trace: expand (srv,country) back to original S leaves ---------- */
+function isOriginalSrv(srv){ return /^S\d+$/.test(srv); }
+function expandUnit(srv, ctry, depth){
+  depth=depth||0;
+  var node={srv:srv, country:ctry, leaf:isOriginalSrv(srv), children:[], event:null, gen:null};
+  if(node.leaf || depth>6) return node;
+  var rec=groupByResult[srv];
+  if(!rec) return node;
+  var row=null;
+  rec.group.rows.forEach(function(r){ if(r.dest===ctry) row=r; });
+  if(!row) return node;
+  node.event=rec.event; node.gen=rec.group.gen;
+  node.children=row.sources.map(function(s){ return expandUnit(s.srv, s.country, depth+1); });
+  return node;
+}
+function collectLeaves(node, out){
+  if(node.leaf || !node.children.length){ out.push({srv:node.srv, country:node.country}); return out; }
+  node.children.forEach(function(ch){ collectLeaves(ch, out); });
+  return out;
+}
+function flowHTML(node, isRoot){
+  var isLeaf=node.leaf || !node.children.length;
+  var meta="";
+  if(!isLeaf && node.event){ meta=node.event.date+' '+GENNAME[node.gen]+'產生'; }
+  if(isLeaf && isOriginalSrv(node.srv)){ meta='原始服'; }
+  var html='<div class="ft-node"><span class="ft-box'+(isLeaf?' leaf':'')+(isRoot?' root':'')+'"><span class="ft-title"><b>'+esc(node.srv)+'</b> '+esc(node.country)+'國</span>'
+    +(meta?'<span class="ft-meta">'+esc(meta)+'</span>':'')+'</span>';
+  if(!isLeaf){
+    html+='<div class="ft-children">'+node.children.map(function(ch){ return '<div class="ft-child">'+flowHTML(ch, false)+'</div>'; }).join("")+'</div>';
+  }
+  html+='</div>';
+  return html;
+}
+function leavesSummaryHTML(leaves){
+  var seen={}, srvs={};
+  leaves.forEach(function(l){ seen[l.srv+"|"+l.country]=l; srvs[l.srv]=true; });
+  var uniq=Object.keys(seen).map(function(k){return seen[k];}).sort(function(a,b){
+    var na=+a.srv.slice(1), nb=+b.srv.slice(1);
+    if(na!==nb) return na-nb;
+    return COUNTRIES.indexOf(a.country)-COUNTRIES.indexOf(b.country);
+  });
+  var srvList=Object.keys(srvs).sort(function(a,b){return (+a.slice(1))-(+b.slice(1));});
+  var html='<div class="origin-summary"><span>原始國家單位 <b>'+uniq.length+'</b> 個</span><span>來自原始伺服器 <b>'+srvList.length+'</b> 個</span><span>'+srvList.map(esc).join("、")+'</span></div>';
+  html+='<p class="mini-label">全部原始組成（最末端，不再往下拆）</p><div class="leaf-grid">'+uniq.map(function(l){return srcChip(l,null);}).join("")+'</div>';
+  return html;
+}
+function renderReverse(){
+  var box=document.getElementById("result");
+  var raw=document.getElementById("q").value;
+  var srv=normalize(raw);
+  if(!raw.trim()){ box.innerHTML=""; return; }
+  if(!srv){
+    box.innerHTML='<div class="err-box">看不懂這個編號：<code>'+esc(raw)+'</code>。逆向溯源請輸入合服後編號，如 <code>h4_1</code>、<code>h3_11</code>、<code>h2_15</code>、<code>h1_82</code>。</div>';
+    return;
+  }
+  if(isOriginalSrv(srv)){
+    box.innerHTML='<div class="note-box"><b>'+esc(srv)+'</b> 本身就是原始伺服器，沒有更早的合服來源可逆推。若想看它之後合去哪裡，請切回「正向追蹤」模式查詢。</div>';
+    return;
+  }
+  var rec=groupByResult[srv];
+  if(!rec){
+    box.innerHTML='<div class="err-box">官網 44 則合服公告裡沒有 <code>'+esc(srv)+'</code> 的紀錄。目前範圍：一合 h1_1–h1_83、二合 h2_1–h2_37、三合 h3_1–h3_20、四合 h4_1–h4_8。</div>';
+    return;
+  }
+  var html="";
+  html+='<div class="note-box"><b>逆向溯源：'+esc(srv)+'</b>（'+GENNAME[rec.group.gen]+'，'+rec.event.date+' '+rec.event.time+' 產生）— 下面每一國都用橫向流程圖往回拆：最左邊是這個合服編號，沿著連線往右一層層展開，線的右端就是左端的組成來源，最右邊金框的是 S 開頭的原始服。圖太寬時可以在圖框內左右滑動，點公告連結可對照原文。</div>';
+  var countries = country ? [country] : COUNTRIES;
+  var allLeaves=[];
+  countries.forEach(function(c){
+    var root=expandUnit(srv, c, 0);
+    var leaves=collectLeaves(root, []);
+    leaves.forEach(function(l){ allLeaves.push(l); });
+    html+='<div class="card"><h3>'+esc(srv)+' '+c+'國 ← 逆推到原始服</h3>'
+      +'<p class="when">'+rec.event.date+'（'+wk(rec.event.date)+'）合服產生 ・ <a href="'+detailLink(rec.event.id)+'" target="_blank" rel="noopener">官方公告 ↗</a></p>'
+      +'<p class="flow-caption"><b>讀法：</b>由左往右看，左邊的伺服器由連線右端的伺服器合併而成；一條線分出多條，就是被拆回多個來源。</p>'
+      +'<div class="flow-scroll" role="img" aria-label="'+esc(srv)+' '+c+'國的橫向合服流程圖，由左至右逆推到原始服">'+flowHTML(root, true)+'</div>'
+      +leavesSummaryHTML(leaves)
+      +'</div>';
+  });
+  if(!country){
+    /* overall union across all three countries */
+    var seenSrv={};
+    allLeaves.forEach(function(l){ seenSrv[l.srv]=true; });
+    var srvList=Object.keys(seenSrv).sort(function(a,b){return (+a.slice(1))-(+b.slice(1));});
+    html+='<div class="card"><h3>'+esc(srv)+' 全部三國合併計算</h3>'
+      +'<p>三國加總共追到 <b>'+allLeaves.length+'</b> 個原始國家單位，來自 <b>'+srvList.length+'</b> 個原始伺服器：'+srvList.map(esc).join("、")+'。同一個原始服的不同國家可能分別進了 '+esc(srv)+' 的不同國家，所以單位數會比伺服器數多。</p></div>';
+  }
+  box.innerHTML=html;
+}
+function renderLookup(){
+  if(mode==="reverse"){ renderReverse(); return; }
+  var box=document.getElementById("result");
+  var raw=document.getElementById("q").value;
+  var srv=normalize(raw);
+  if(!raw.trim()){ box.innerHTML=""; return; }
+  if(!srv){
+    box.innerHTML='<div class="err-box">看不懂這個編號：<code>'+esc(raw)+'</code>。請用原始服 <code>S163</code>（或只打 <code>163</code>），或合服後編號 <code>h1_82</code>、<code>h2_15</code>、<code>h3_11</code>、<code>h4_3</code> 這種格式。</div>';
+    return;
+  }
+  var html="";
+  var isResult=!!groupByResult[srv];
+  var isSource=COUNTRIES.some(function(c){return !!forward[srv+"|"+c];});
+  if(!isResult && !isSource){
+    box.innerHTML='<div class="err-box">官網 44 則合服公告裡沒有 <code>'+esc(srv)+'</code> 的紀錄。目前資料範圍：原始服 S1–S166、一合 h1_1–h1_83、二合 h2_1–h2_37、三合 h3_1–h3_20、四合 h4_1–h4_8。若你的伺服器還沒合過服，或編號在這範圍之外，就不會出現在這裡。</div>';
+    return;
+  }
+  /* composition card if it is a merge result */
+  if(isResult){
+    var gr=groupByResult[srv];
+    html+='<div class="card"><h3>'+esc(srv)+' 的組成（'+GENNAME[gr.group.gen]+'）</h3>'
+      +'<p class="when">'+gr.event.date+'（'+wk(gr.event.date)+'）'+gr.event.time+' 合服產生 ・ <a href="'+detailLink(gr.event.id)+'" target="_blank" rel="noopener">官方公告 ↗</a></p>'
+      +groupRowsHTML(gr.group, null)
+      +'<p class="foot-note">讀法：例如你原本在左邊某個伺服器的某國，合服後就屬於 '+esc(srv)+' 的對應國家。</p></div>';
+  }
+  /* journey chains */
+  var countries = country ? [country] : COUNTRIES;
+  var anyChain=false;
+  countries.forEach(function(c){
+    var ch=chainFor(srv, c);
+    if(!ch.steps.length) return;
+    anyChain=true;
+    html+='<div class="card"><h3>'+esc(srv)+' '+c+'國的合服路線</h3><div class="chain">';
+    html+='<div class="step"><div class="node">'+esc(srv)+' <span class="cn">'+c+'國</span></div><div class="meta"><span class="tag now">起點</span>你現在（或最初）所在的位置</div></div>';
+    ch.steps.forEach(function(st){
+      var myKey=st.from.srv+"|"+st.from.country;
+      html+='<div class="step"><div class="node">→ '+esc(st.step.group.result)+' '+st.step.row.dest+'國</div>'
+        +'<div class="meta">'+st.step.event.date+'（'+wk(st.step.event.date)+'）'+st.step.event.time+' ・ '+GENNAME[st.step.group.gen]+' ・ <a href="'+detailLink(st.step.event.id)+'" target="_blank" rel="noopener">公告 ↗</a></div>'
+        +matesHTML(st, myKey)
+        +'</div>';
+    });
+    var lastF=forward[ch.end.srv+"|"+ch.end.country];
+    if(!lastF){
+      html+='<div class="chain-end">目前公告到此為止：<b>'+esc(ch.end.srv)+' '+ch.end.country+'國</b> 尚未被下一輪合服併走，這就是截至 2026-12-01 的最新狀態。</div>';
+    }
+    html+='</div></div>';
+  });
+  if(!anyChain && isResult){
+    html+='<div class="note-box">這個伺服器是合服產生的新服，本身還沒有「從哪裡來」的上一站問題——看上面的組成表即可；它之後若再被合併，去向會依國家拆成三條路線，請在上方選一個國家再查，或看下方時間表。</div>';
+  }
+  if(!anyChain && !isResult){
+    html+='<div class="note-box">'+esc(srv)+(country?(' '+country+'國'):'')+' 在公告裡沒有合服紀錄。</div>';
+  }
+  /* if h-server without country: also show per-country next steps summary */
+  if(isResult && !country){
+    var g2=groupByResult[srv].group;
+    var nexts=COUNTRIES.map(function(c){
+      var f=forward[srv+"|"+c];
+      if(!f) return c+"國：尚未合服";
+      return c+"國 → "+f.event.date+" 併入 "+f.group.result+" "+f.row.dest+"國";
+    });
+    html+='<div class="note-box"><b>'+esc(srv)+' 之後的三國去向：</b>'+nexts.map(esc).join("；")+'。想看某一國的同國戰友名單，在上方選該國家再查一次。</div>';
+  }
+  box.innerHTML=html;
+}
+var segBtns=document.querySelectorAll(".seg button");
+segBtns.forEach(function(b){
+  b.addEventListener("click", function(){
+    segBtns.forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");
+    country=b.getAttribute("data-c")||"";
+    renderLookup();
+  });
+});
+function setCountry(c){
+  country=c||"";
+  segBtns.forEach(function(x){x.setAttribute("aria-pressed", (x.getAttribute("data-c")||"")===country ? "true":"false");});
+}
+var modeBtns=document.querySelectorAll(".mode-tabs button");
+function setMode(m){
+  mode=m;
+  modeBtns.forEach(function(x){x.setAttribute("aria-pressed", x.getAttribute("data-mode")===m ? "true":"false");});
+  document.getElementById("examplesForward").classList.toggle("hidden", m!=="forward");
+  document.getElementById("examplesReverse").classList.toggle("hidden", m!=="reverse");
+  document.getElementById("modeHelp").textContent = m==="reverse"
+    ? "逆向模式：輸入一個合服後編號（如 h4_1），可選只看某一國，不選則三國全部往回拆到原始服，結果以橫向流程圖呈現（左邊是最新合服，沿線往右回到原始服）。輸入原始服 S 編號在這模式沒有意義，請切回正向追蹤。"
+    : "正向模式：輸入你現在所在的伺服器編號，再選國家。選「全部國家」會一次看完三國各自的去向。";
+  document.getElementById("q").placeholder = m==="reverse" ? "例：h4_1、h4_8、h3_11、h2_15" : "例：163、S163、h1_82、h2_15";
+  renderLookup();
+}
+modeBtns.forEach(function(b){
+  b.addEventListener("click", function(){ setMode(b.getAttribute("data-mode")); });
+});
+document.getElementById("go").addEventListener("click", renderLookup);
+document.getElementById("q").addEventListener("keydown", function(e){ if(e.key==="Enter"){ renderLookup(); }});
+document.getElementById("q").addEventListener("input", function(){ /* keep manual */ });
+document.querySelectorAll("[data-ex]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var parts=b.getAttribute("data-ex").split("|");
+    document.getElementById("q").value=parts[0];
+    setCountry(parts[1]||"");
+    renderLookup();
+    document.getElementById("lookup-sec").scrollIntoView({behavior:"smooth"});
+  });
+});
+document.querySelectorAll("[data-rex]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var parts=b.getAttribute("data-rex").split("|");
+    document.getElementById("q").value=parts[0];
+    setCountry(parts[1]||"");
+    setMode("reverse");
+    document.getElementById("lookup-sec").scrollIntoView({behavior:"smooth"});
+  });
+});
+window.lookupServer=function(srv, c){
+  document.getElementById("q").value=srv;
+  setCountry(c||"");
+  renderLookup();
+  document.getElementById("lookup-sec").scrollIntoView({behavior:"smooth"});
+};
+
+/* ---------- timeline ---------- */
+var genFilter="";
+var timelineEl=document.getElementById("timeline");
+var sorted=EVENTS.slice().sort(function(a,b){return a.date<b.date?1:-1;});
+function eventMatches(ev, q){
+  if(!q) return true;
+  q=q.toLowerCase();
+  return ev.groups.some(function(g){
+    if(g.result.toLowerCase().indexOf(q)>=0) return true;
+    return g.rows.some(function(r){return r.sources.some(function(s){return s.srv.toLowerCase().indexOf(q)>=0;});});
+  });
+}
+function renderTimeline(){
+  var q=(document.getElementById("tsearch").value||"").trim().toLowerCase().replace(/\s+/g,"");
+  var shownGroups=0, shownEvents=0, html="";
+  sorted.forEach(function(ev, idx){
+    var groups=ev.groups.filter(function(g){return !genFilter || g.gen===+genFilter;});
+    if(!groups.length) return;
+    if(q && !eventMatches({groups:groups}, q)) return;
+    shownEvents++; shownGroups+=groups.length;
+    html+='<article class="event'+(idx===0 && !q && !genFilter ? " open":"")+'" data-eid="'+ev.id+'">'
+      +'<button type="button" class="event-head" aria-expanded="'+(idx===0 && !q && !genFilter)+'">'
+      +'<span class="date">'+ev.date+'</span><span class="wk">'+wk(ev.date)+'</span><span class="tm">'+ev.time+' 數據互通</span>'
+      +'<span class="cnt">'+groups.length+' 組</span><span class="chev">'+(idx===0 && !q && !genFilter ? "▾":"▸")+'</span></button>';
+    if(ev.id===1611){ html+='<p class="event-note">註：本則內文日期誤寫 10/8，本表以標題 10/9 為準（詳見下方說明）。</p>'; }
+    html+='<div class="event-body">';
+    groups.forEach(function(g){
+      html+='<div class="group"><div class="group-head"><span class="result-badge">'+esc(g.result)+'</span><span class="gen-badge">'+GENNAME[g.gen]+'</span><a href="'+detailLink(ev.id)+'" target="_blank" rel="noopener">官方公告 ↗</a></div>'
+        +groupRowsHTML(g, null);
+      if(g.result==="h1_82"){ html+='<p class="foot-note">註：蜀國一列官方原文為「165服吳國＋165服吳蜀國」，疑為誤植，本頁按 S165 吳國＋S165 蜀國呈現。</p>'; }
+      html+='</div>';
+    });
+    html+='</div></article>';
+  });
+  timelineEl.innerHTML=html || '<div class="err-box">沒有符合條件的合服紀錄，換個編號或世代試試。</div>';
+  document.getElementById("tcount").textContent="顯示 "+shownEvents+" 則公告、"+shownGroups+" 組合服（全部共 44 則、148 組）。";
+  timelineEl.querySelectorAll(".event-head").forEach(function(h){
+    h.addEventListener("click", function(){
+      var art=h.parentElement; var open=art.classList.toggle("open");
+      h.setAttribute("aria-expanded", open);
+      h.querySelector(".chev").textContent=open?"▾":"▸";
+    });
+  });
+}
+document.querySelectorAll("[data-gen]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("[data-gen]").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");
+    genFilter=b.getAttribute("data-gen")||"";
+    renderTimeline();
+  });
+});
+document.getElementById("tsearch").addEventListener("input", renderTimeline);
+document.getElementById("expandAll").addEventListener("click", function(){
+  timelineEl.querySelectorAll(".event").forEach(function(a){a.classList.add("open"); var h=a.querySelector(".event-head"); h.setAttribute("aria-expanded","true"); h.querySelector(".chev").textContent="▾";});
+});
+document.getElementById("collapseAll").addEventListener("click", function(){
+  timelineEl.querySelectorAll(".event").forEach(function(a){a.classList.remove("open"); var h=a.querySelector(".event-head"); h.setAttribute("aria-expanded","false"); h.querySelector(".chev").textContent="▸";});
+});
+renderTimeline();
+
+/* ---------- server index ---------- */
+var idxEl=document.getElementById("srvIndex");
+var idxHTML="";
+[1,2,3,4].forEach(function(gen){
+  var list=Object.keys(groupByResult).filter(function(r){return groupByResult[r].group.gen===gen;})
+    .sort(function(a,b){var x=a.split("_"),y=b.split("_");return (+x[1])-(+y[1]);});
+  idxHTML+='<div class="gen-block"><h3>'+GENNAME[gen]+'（'+list.length+' 個）</h3><div class="srv-grid">'
+    +list.map(function(r){return '<button type="button" data-srv="'+r+'">'+r+'</button>';}).join("")+'</div></div>';
+});
+idxEl.innerHTML=idxHTML;
+idxEl.querySelectorAll("[data-srv]").forEach(function(b){
+  b.addEventListener("click", function(){ window.lookupServer(b.getAttribute("data-srv"), ""); });
+});
+
+/* default lookup demo: latest merge */
+document.getElementById("q").value="S163";
+setCountry("蜀");
+renderLookup();
+})();
+</script>
+</body>
+</html>
